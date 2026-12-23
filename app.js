@@ -84,7 +84,7 @@ function render(rows){
  var root=document.documentElement.style;
  ['bg','ink','sub','sub2','accent','soft','line'].forEach(function(n){root.setProperty('--'+n,th[n]);});
  var sh=co==='m'?'10,44,40':'9,30,62';
- root.setProperty('--hero',IMG[pg.art]?'linear-gradient(90deg,rgba('+sh+',.9) 0%,rgba('+sh+',.72) 34%,rgba('+sh+',.28) 60%,rgba('+sh+',0) 80%),linear-gradient(0deg,rgba('+sh+',.35) 0%,rgba('+sh+',0) 40%),url(hero-'+pg.art+'.jpg?v=photo3) 70% center/cover no-repeat,'+pg.hero:pg.hero);
+ root.setProperty('--hero',IMG[pg.art]?'linear-gradient(90deg,rgba('+sh+',.9) 0%,rgba('+sh+',.72) 34%,rgba('+sh+',.28) 60%,rgba('+sh+',0) 80%),linear-gradient(0deg,rgba('+sh+',.35) 0%,rgba('+sh+',0) 40%),url(hero-'+pg.art+'.jpg?v=photo4) 70% center/cover no-repeat,'+pg.hero:pg.hero);
  var title=one('タイトル')['見出し']||'',desc=one('説明')['本文']||'';
  document.title=title;
  var h='<div class="hero">'+(key.slice(2)!=='home'?'<a class="back" href="'+co+'-home.html">'+lu('chevron-left',16)+'ホームへ</a>':'<div class="eyebrow">'+th.eyebrow+'</div>')+
