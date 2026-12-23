@@ -30,7 +30,7 @@ var ICON={
  'm-faq':['#DCF1EC','#0B7A6C','message-circle-question'],
  'm-sns':['#E4ECFA','#2F5DB5','bell-ring']};
 /* 住宅の写っていないページは、ヘッダー右側にアイコンを大きく表示 */
-var HERO_ICON={'t-campaign':'sun-snow','t-credit':'credit-card','t-referral':'heart-handshake','m-referral':'heart-handshake','m-sns':'bell-ring'};
+var HERO_ICON={};
 
 /* ---------- ヘッダー画像（ChatGPTで作成。hero-○○.jpg）。無いものは下の図形イラストで表示 ---------- */
 var IMG={home:1,campaign:1,v2h:1,credit:1,referral:1,subsidy:1,leaf:1,faq:1,sns:1};
@@ -76,17 +76,19 @@ var ART={
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}).replace(/\n/g,'<br>');}
 function href(u){u=String(u||'').trim();if(!u)return '';if(/^[tm]-[a-z0-9]+$/.test(u))return u+'.html';return /^https?:\/\//.test(u)?u:'';}
 
+function wb(t){return esc(t).replace(/([・、。])/g,'$1<wbr>');}
 function render(rows){
  var key=document.body.getAttribute('data-page'),co=key.charAt(0),th=THEMES[co],pg=PAGES[key];
  var r=rows.filter(function(x){return String(x['ページ']).trim()===key;});
  function one(k){for(var i=0;i<r.length;i++)if(r[i]['種類']===k)return r[i];return {};}
  var root=document.documentElement.style;
  ['bg','ink','sub','sub2','accent','soft','line'].forEach(function(n){root.setProperty('--'+n,th[n]);});
- root.setProperty('--hero',IMG[pg.art]?'linear-gradient(90deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,.12) 48%,rgba(0,0,0,0) 70%),url(hero-'+pg.art+'.jpg?v=photo2) right center/cover no-repeat,'+pg.hero:pg.hero);
+ var sh=co==='m'?'10,44,40':'9,30,62';
+ root.setProperty('--hero',IMG[pg.art]?'linear-gradient(90deg,rgba('+sh+',.9) 0%,rgba('+sh+',.72) 34%,rgba('+sh+',.28) 60%,rgba('+sh+',0) 80%),linear-gradient(0deg,rgba('+sh+',.35) 0%,rgba('+sh+',0) 40%),url(hero-'+pg.art+'.jpg?v=photo3) 70% center/cover no-repeat,'+pg.hero:pg.hero);
  var title=one('タイトル')['見出し']||'',desc=one('説明')['本文']||'';
  document.title=title;
  var h='<div class="hero">'+(key.slice(2)!=='home'?'<a class="back" href="'+co+'-home.html">'+lu('chevron-left',16)+'ホームへ</a>':'<div class="eyebrow">'+th.eyebrow+'</div>')+
-  '<h1>'+esc(title)+'</h1>'+(desc?'<p>'+esc(desc)+'</p>':'')+
+  '<h1>'+wb(title)+'</h1>'+(desc?'<p>'+wb(desc)+'</p>':'')+
   (HERO_ICON[key]?'<span class="hico">'+lu(HERO_ICON[key],44)+'</span>':'')+(IMG[pg.art]?'':'<svg class="art" viewBox="0 0 260 190" aria-hidden="true">'+ART[pg.art]()+'</svg>')+'</div><div class="body">';
  var CH=lu('chevron-right',16);
  var EXT=lu('external-link',14);
