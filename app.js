@@ -27,7 +27,8 @@ var ICON={
  'm-faq':['#DCF1EC','#0B7A6C','<path d="M4 5h11a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 3.5V15a2 2 0 01-1-1.7V7a2 2 0 012-2z"/><path d="M21 10v7a2 2 0 01-2 2h-1.5"/>'],
  'm-sns':['#E4ECFA','#2F5DB5','<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01"/>']};
 
-/* ---------- ヘッダーのイラスト ---------- */
+/* ---------- ヘッダー画像（ChatGPTで作成。hero-○○.jpg）。無いものは下の図形イラストで表示 ---------- */
+var IMG={home:1,campaign:1,v2h:1,credit:1,referral:1,subsidy:1,leaf:1,faq:1,sns:1};
 function house(x,y,s,roof,wall,panel){return '<g transform="translate('+x+' '+y+') scale('+s+')">'+
  '<path d="M0 46 L50 8 L100 46 Z" fill="'+roof+'"/>'+
  '<path d="M18 40 L52 14 L86 40 Z" fill="'+panel+'"/>'+
@@ -76,24 +77,36 @@ function render(rows){
  function one(k){for(var i=0;i<r.length;i++)if(r[i]['種類']===k)return r[i];return {};}
  var root=document.documentElement.style;
  ['bg','ink','sub','sub2','accent','soft','line'].forEach(function(n){root.setProperty('--'+n,th[n]);});
- root.setProperty('--hero',pg.hero);
+ root.setProperty('--hero',IMG[pg.art]?'linear-gradient(90deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,.12) 48%,rgba(0,0,0,0) 70%),url(hero-'+pg.art+'.jpg) right center/cover no-repeat,'+pg.hero:pg.hero);
  var title=one('タイトル')['見出し']||'',desc=one('説明')['本文']||'';
  document.title=title;
  var h='<div class="hero">'+(key.slice(2)!=='home'?'<a class="back" href="'+co+'-home.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>ホームへ</a>':'<div class="eyebrow">'+th.eyebrow+'</div>')+
   '<h1>'+esc(title)+'</h1>'+(desc?'<p>'+esc(desc)+'</p>':'')+
-  '<svg class="art" viewBox="0 0 260 190" aria-hidden="true">'+ART[pg.art]()+'</svg></div><div class="body">';
- var steps=r.filter(function(x){return x['種類']==='手順';});
- var stepsDone=false;
- r.forEach(function(x){
-  var k=x['種類'],hd=x['見出し'],bd=x['本文'],lb=x['ラベル'],u=href(x['リンク先']);
+  (IMG[pg.art]?'':'<svg class="art" viewBox="0 0 260 190" aria-hidden="true">'+ART[pg.art]()+'</svg>')+'</div><div class="body">';
+ var CH='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+ var EXT='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+ function ext(u){return /^https?:/.test(u)?' target="_blank" rel="noopener"':'';}
+ function run(i,k){var o=[];while(i<r.length&&r[i]['種類']===k){o.push(r[i]);i++;}return o;}
+ for(var i=0;i<r.length;){
+  var x=r[i],k=x['種類'],hd=x['見出し'],bd=x['本文'],lb=x['ラベル'],u=href(x['リンク先']),g;
   if(k==='メニュー'&&u){var ic=ICON[String(x['リンク先']).trim()]||ICON['t-credit'];
    h+='<a class="card menu" href="'+u+'"><span class="ico" style="background:'+ic[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="'+ic[1]+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ic[2]+'</svg></span><span class="t"><b>'+esc(hd)+'</b><small>'+esc(bd)+'</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>';}
-  else if(k==='項目'||k==='質問'){h+='<div class="card item'+(k==='質問'?' qa':'')+'"><h2><span>'+esc(hd)+'</span>'+(lb?'<span class="chip">'+esc(lb)+'</span>':'')+'</h2>'+(bd?'<p>'+esc(bd)+'</p>':'')+'</div>';}
-  else if(k==='手順'&&!stepsDone){stepsDone=true;h+='<div class="card steps"><div class="lbl">お手続きの流れ</div>';
-   steps.forEach(function(s,i){h+='<div class="step"><div class="n"><i>'+(i+1)+'</i><u></u></div><div><b>'+esc(s['見出し'])+'</b><p>'+esc(s['本文'])+'</p></div></div>';});h+='</div>';}
+  else if(k==='セクション'){h+='<div class="sec">'+esc(hd)+'</div>';}
+  else if(k==='ポイント'){g=run(i,k);i+=g.length;h+='<div class="pts">';
+   g.forEach(function(p,j){h+='<div class="pt"><i>'+('0'+(j+1)).slice(-2)+'</i><b>'+esc(p['見出し'])+'</b><p>'+esc(p['本文'])+'</p></div>';});h+='</div>';continue;}
+  else if(k==='表'){g=run(i,k);i+=g.length;h+='<div class="card tbl">';
+   g.forEach(function(p){h+='<div class="tr"><div class="th">'+esc(p['見出し'])+'</div><div class="td">'+esc(p['本文'])+'</div></div>';});h+='</div>';continue;}
+  else if(k==='出典'){g=run(i,k);i+=g.length;h+='<div class="src"><div class="lbl">出典・参考</div>';
+   g.forEach(function(p){var pu=href(p['リンク先']);if(pu)h+='<a href="'+pu+'"'+ext(pu)+'>'+esc(p['見出し'])+EXT+'</a>';});h+='</div>';continue;}
+  else if(k==='リンク'){if(u)h+='<a class="card lnk" href="'+u+'"'+ext(u)+'><b>'+esc(hd)+'</b>'+(bd?'<small>'+esc(bd)+'</small>':'')+CH+'</a>';}
+  else if(k==='質問'){h+='<details class="card qa"><summary><span class="q">Q</span><span class="qt">'+esc(hd)+'</span><svg class="tg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="ans"><span class="q a">A</span><p>'+esc(bd)+'</p></div></details>';}
+  else if(k==='項目'){h+='<div class="card item"><h2><span>'+esc(hd)+'</span>'+(lb?'<span class="chip">'+esc(lb)+'</span>':'')+'</h2>'+(bd?'<p>'+esc(bd)+'</p>':'')+(u?'<a class="more" href="'+u+'"'+ext(u)+'>くわしく見る'+CH+'</a>':'')+'</div>';}
+  else if(k==='手順'){g=run(i,k);i+=g.length;h+='<div class="card steps"><div class="lbl">'+(key==='t-credit'?'お手続きの流れ':'STEP')+'</div>';
+   g.forEach(function(s,j){h+='<div class="step"><div class="n"><i>'+(j+1)+'</i><u></u></div><div><b>'+esc(s['見出し'])+'</b><p>'+esc(s['本文'])+'</p></div></div>';});h+='</div>';continue;}
   else if(k==='注意'){h+='<div class="notice'+(hd?'':' soft')+'">'+(hd?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B07A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18.5v.01"/></svg>':'')+'<div>'+(hd?'<b>'+esc(hd)+'</b><br>':'')+esc(bd)+'</div></div>';}
   else if(k==='ボタン'&&u){h+='<a class="btn" href="'+u+'" target="_blank" rel="noopener">'+esc(hd)+' <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>';}
- });
+  i++;
+ }
  h+='</div><div class="foot">'+th.brand+'</div>';
  document.getElementById('app').innerHTML=h;
 }
