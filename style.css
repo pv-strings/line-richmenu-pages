@@ -55,3 +55,11 @@ details.qa[open] .tg{transform:rotate(180deg)}
 .src .lbl{font-weight:700;margin-bottom:6px}
 .src a{display:flex;align-items:center;gap:6px;padding:6px 0;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
 .src a svg{flex:none}
+
+/* Lucideアイコン */
+.lu{flex:none;display:inline-block;vertical-align:middle}
+.hico{position:absolute;z-index:2;right:20px;bottom:22px;width:76px;height:76px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.pi{display:inline-flex;width:36px;height:36px;border-radius:11px;align-items:center;justify-content:center;background:var(--soft);color:var(--accent)}
+.notice .nw{color:#B07A00;margin-top:2px}.notice .ni{color:var(--accent);margin-top:2px}
+.menu .chev{color:var(--sub)}
+.btn .lu{color:#fff}
