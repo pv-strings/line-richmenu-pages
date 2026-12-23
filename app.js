@@ -76,7 +76,7 @@ var ART={
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}).replace(/\n/g,'<br>');}
 function href(u){u=String(u||'').trim();if(!u)return '';if(/^[tm]-[a-z0-9]+$/.test(u))return u+'.html';return /^https?:\/\//.test(u)?u:'';}
 
-function wb(t){return esc(t).replace(/([・、。])/g,'$1<wbr>');}
+function wb(t){return esc(t).replace(/([・、。])/g,'$1<wbr>').replace(/([をにはがでとのへも])(?=[^\u3041-\u309F、。・<])/g,'$1<wbr>').replace(/([をの])(?=[ごお])/g,'$1<wbr>');}
 function render(rows){
  var key=document.body.getAttribute('data-page'),co=key.charAt(0),th=THEMES[co],pg=PAGES[key];
  var r=rows.filter(function(x){return String(x['ページ']).trim()===key;});
