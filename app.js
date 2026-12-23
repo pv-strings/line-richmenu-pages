@@ -82,7 +82,7 @@ function render(rows){
  function one(k){for(var i=0;i<r.length;i++)if(r[i]['種類']===k)return r[i];return {};}
  var root=document.documentElement.style;
  ['bg','ink','sub','sub2','accent','soft','line'].forEach(function(n){root.setProperty('--'+n,th[n]);});
- root.setProperty('--hero',IMG[pg.art]?'linear-gradient(90deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,.12) 48%,rgba(0,0,0,0) 70%),url(hero-'+pg.art+'.jpg?v=photo1) right center/cover no-repeat,'+pg.hero:pg.hero);
+ root.setProperty('--hero',IMG[pg.art]?'linear-gradient(90deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,.12) 48%,rgba(0,0,0,0) 70%),url(hero-'+pg.art+'.jpg?v=photo2) right center/cover no-repeat,'+pg.hero:pg.hero);
  var title=one('タイトル')['見出し']||'',desc=one('説明')['本文']||'';
  document.title=title;
  var h='<div class="hero">'+(key.slice(2)!=='home'?'<a class="back" href="'+co+'-home.html">'+lu('chevron-left',16)+'ホームへ</a>':'<div class="eyebrow">'+th.eyebrow+'</div>')+
